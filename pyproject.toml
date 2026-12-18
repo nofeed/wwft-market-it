@@ -36,9 +36,6 @@ it = ">=1.0,<2"
 # The data build script stays beside its data, out of the wheel.
 wheel-exclude = ["wwft_market_it/build_municipalities.py"]
 
-[tool.uv.sources]
-wwft = { git = "https://github.com/nofeed/wwft", branch = "main" }
-
 [tool.ruff]
 line-length = 110
 target-version = "py312"

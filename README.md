@@ -16,9 +16,12 @@ Its sources and the sources it excludes, with the reason and date of each check,
 
 ## Development
 
+wwft is not on PyPI yet, so the pack installs against wwft main:
+
 ```sh
-uv run ruff check src tests
-uv run ruff format --check src tests
-uv run mypy src
-uv run pytest
+uv venv && uv pip install "wwft @ git+https://github.com/nofeed/wwft@main" -e . --group dev
+uv run --no-sync ruff check src tests
+uv run --no-sync ruff format --check src tests
+uv run --no-sync mypy src
+uv run --no-sync pytest
 ```
