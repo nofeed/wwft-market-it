@@ -1,0 +1,71 @@
+[build-system]
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "wwft-market-it"
+version = "0.1.0"
+description = "The Italy market pack for wwft (Will Work For Tokens)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+authors = [{ name = "Nicholas Wieland", email = "ngw@nofeed.org" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = ["wwft"]
+
+[project.urls]
+Homepage = "https://github.com/nofeed/wwft-market-it"
+Source = "https://github.com/nofeed/wwft-market-it"
+Issues = "https://github.com/nofeed/wwft-market-it/issues"
+
+[project.entry-points."wwft.markets"]
+it = "wwft_market_it:pack"
+
+# The market API range this pack needs, read by wwft before it imports the pack.
+[project.entry-points."wwft.market_api"]
+it = ">=1.0,<2"
+
+[tool.uv.build-backend]
+# The data build script stays beside its data, out of the wheel.
+wheel-exclude = ["wwft_market_it/build_municipalities.py"]
+
+[tool.uv.sources]
+wwft = { git = "https://github.com/nofeed/wwft", branch = "main" }
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM", "BLE", "C901", "PLR0912", "PLR0913", "PLR0915", "ERA001", "RUF100"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=wwft_market_it --cov-report=term-missing"
+
+[tool.coverage.run]
+omit = ["*/wwft_market_it/build_municipalities.py"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]

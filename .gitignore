@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv*/
+/dist/
+.env
+
+# Local-only agent configuration (never commit).
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
