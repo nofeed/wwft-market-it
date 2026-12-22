@@ -672,7 +672,8 @@
       "prospettive di assunzione",
       "prospettiva di assunzione",
       "prospettive di inserimento",
-      "prospettiva di inserimento"
+      "prospettiva di inserimento",
+      "possibilità di rinnovo"
     ]
   },
   "resume_words": {
@@ -709,6 +710,10 @@
     "il nostro cliente cerca",
     "il nostro cliente ricerca",
     "il nostro cliente:"
+  ],
+  "own_hiring_phrases": [
+    "entra nel nostro team",
+    "la nostra sede"
   ],
   "agency_name_words": [
     "agenzia per il lavoro"
@@ -946,7 +951,11 @@
       "smartworking",
       "lavoro agile",
       "da remoto",
-      "in remoto"
+      "in remoto",
+      "lavoro da casa",
+      "lavorare da casa",
+      "lavorerai da casa",
+      "da casa, in ufficio o in modalità ibrida"
     ],
     "count_words": ["un", "una", "uno", "due", "tre", "quattro", "cinque", "alcuni"],
     "day_words": ["giorno", "giorni", "giornata", "giornate", "gg"],
