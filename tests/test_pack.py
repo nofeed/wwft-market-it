@@ -45,6 +45,9 @@ def mode(text: str) -> str:
         ("Si può lavorare da casa due volte a settimana.", "hybrid"),
         ("Lavorerai da casa, con una volta al mese in sede.", "hybrid"),
         ("Smart working tre volte alla settimana.", "hybrid"),
+        ("Smart working una volta a settimana.", "hybrid"),
+        ("Smart working una volta alla settimana.", "hybrid"),
+        ("Smart working due volte al mese.", "hybrid"),
         ("Smart working, una volta superato il periodo di prova.", "remote"),
         ("Non è possibile lavorare da casa.", "unknown"),
         ("Ordina comodamente da casa.", "unknown"),
@@ -84,6 +87,9 @@ def test_a_choice_of_home_office_and_hybrid_is_remote(text):
         ("Da casa, in ufficio e in modalità ibrida.", "hybrid"),
         ("Da casa o in ufficio, a scelta.", "unknown"),
         ("Ufficio in sede a Torino, raggiungibile da casa in metro.", "unknown"),
+        ("Non si lavora da casa, ma in ufficio o in modalità ibrida.", "hybrid"),
+        ("Modalità ibrida, in ufficio o da casa secondo calendario.", "hybrid"),
+        ("Si lavora in sede, da casa o ibrido 2 giorni a settimana.", "hybrid"),
     ],
 )
 def test_no_choice_without_three_options_joined_by_or(text, expected):
@@ -117,6 +123,7 @@ def test_a_renewal_to_permanent_is_a_conversion_not_a_permanent_job(text):
         ("Contratto stagionale senza possibilità di rinnovo.", ["seasonal"]),
         ("Contratto in somministrazione di un mese con possibilità di rinnovo.", ["agency_temp"]),
         ("Contratto a tempo indeterminato e rinnovo delle certificazioni a carico nostro.", ["permanent"]),
+        ("In rinnovo dei suoi vecchi macchinari, la ditta assume a tempo indeterminato.", ["permanent"]),
         ("Non è prevista la possibilità di rinnovo.", []),
     ],
 )
@@ -132,8 +139,8 @@ def test_a_renewal_without_permanent_wording_after_it_is_no_conversion(text, exp
         "Contratto stagionale senza possibilità di rinnovo a tempo indeterminato.",
     ],
 )
-def test_a_negated_renewal_is_no_conversion(text):
-    assert conversion_prospect(text) is None
+def test_a_negated_renewal_is_no_conversion_and_no_permanent_job(text):
+    assert (kinds(text), conversion_prospect(text)) == (["seasonal"], None)
 
 
 def parties(text: str) -> tuple[str | None, str | None]:
@@ -149,7 +156,7 @@ def parties(text: str) -> tuple[str | None, str | None]:
     ("text", "expected"),
     [
         ("Entra nel nostro team come recruiter.", ("Adecco Italia", None)),
-        ("Ti aspettiamo presso la nostra sede di Bologna.", ("Adecco Italia", None)),
+        ("Cerchiamo un magazziniere. Colloqui presso la nostra sede di Bologna.", (None, "Adecco Italia")),
         ("Per azienda cliente cerchiamo un magazziniere. Entra nel nostro team!", (None, "Adecco Italia")),
         ("Il nostro cliente cerca un buyer da inserire presso la nostra sede.", (None, "Adecco Italia")),
         ("Cerchiamo un magazziniere per turni in fabbrica.", (None, "Adecco Italia")),
