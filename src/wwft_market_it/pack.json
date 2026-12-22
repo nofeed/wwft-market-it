@@ -672,10 +672,13 @@
       "prospettive di assunzione",
       "prospettiva di assunzione",
       "prospettive di inserimento",
-      "prospettiva di inserimento",
-      "possibilità di rinnovo"
+      "prospettiva di inserimento"
     ]
   },
+  "renewal_words": [
+    "rinnovo",
+    "possibilità di rinnovo"
+  ],
   "resume_words": {
     "location_labels": [
       "sede",
@@ -712,8 +715,7 @@
     "il nostro cliente:"
   ],
   "own_hiring_phrases": [
-    "entra nel nostro team",
-    "la nostra sede"
+    "entra nel nostro team"
   ],
   "agency_name_words": [
     "agenzia per il lavoro"
@@ -928,6 +930,8 @@
     ]
   },
   "remote_search_words": ["remoto", "remote", "telelavoro"],
+  "home_words": ["da casa"],
+  "office_words": ["in ufficio", "dall'ufficio", "in sede"],
   "work_mode_phrases": {
     "remote": [
       "full remote",
@@ -952,13 +956,23 @@
       "lavoro agile",
       "da remoto",
       "in remoto",
-      "lavoro da casa",
       "lavorare da casa",
-      "lavorerai da casa",
-      "da casa, in ufficio o in modalità ibrida"
+      "lavorerai da casa"
     ],
     "count_words": ["un", "una", "uno", "due", "tre", "quattro", "cinque", "alcuni"],
-    "day_words": ["giorno", "giorni", "giornata", "giornate", "gg"],
+    "day_words": [
+      "giorno",
+      "giorni",
+      "giornata",
+      "giornate",
+      "gg",
+      "volta a settimana",
+      "volte a settimana",
+      "volta alla settimana",
+      "volte alla settimana",
+      "volta al mese",
+      "volte al mese"
+    ],
     "out_of": ["su 5", "su cinque"],
     "share_words": ["parziale", "parzialmente", "prevalentemente"]
   },

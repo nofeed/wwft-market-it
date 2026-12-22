@@ -53,3 +53,16 @@ jobs:
       - name: Market contract
         working-directory: core
         run: uv run --no-sync pytest tests/test_packs.py -k excluded_sources --no-cov
+
+  # The pack still loads under wwft 0.1.0, which ignores the top-level keys market API 1.1 reads.
+  wwft-0-1-0:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Install against wwft v0.1.0
+        run: uv venv && uv pip install "wwft @ git+https://github.com/nofeed/wwft@v0.1.0" -e . --group dev
+      - name: Load test
+        run: uv run --no-sync pytest
